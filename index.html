@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamin Braiman</title>
+    <meta name="description" content="Benjamin Braiman, PhD candidate in mathematics at UC Berkeley, working on random dispersive PDE.">
+    <link rel="preload" href="assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <style>
+        @font-face { font-family: "STIX Two Text"; src: url("assets/fonts/stix-two-text-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+        @font-face { font-family: "STIX Two Text"; src: url("assets/fonts/stix-two-text-latin-wght-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+        @font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+        :root {
+            color-scheme: light;
+            --sky: #add8e6;      /* header and footer background */
+            --ink: #12203a;      /* main text */
+            --muted: #4d5a70;    /* secondary text */
+            --link: #0a4c8c;
+            --rule: #d3dde5;
+            --serif: "STIX Two Text", "Times New Roman", serif;
+            --sans: "Hanken Grotesk", system-ui, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 var(--sans); }
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+        a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        a:hover { text-decoration-thickness: 2px; }
+        a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+        h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; }
+        ul { list-style: none; margin: 0; padding: 0; }
+
+        /* Header */
+        .top { background: var(--sky); }
+        nav ul { display: flex; flex-wrap: wrap; gap: 0 28px; padding: 14px 0; }
+        nav a { display: block; padding: 8px 0; color: var(--ink); font-weight: 500; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        .intro { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: center; padding: 24px 0 56px; }
+        h1 { font-size: clamp(2.5rem, 6vw, 3.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
+        .intro p { margin: 20px 0 0; max-width: 60ch; }
+        .intro img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 10; object-fit: cover; object-position: top; }
+
+        /* Sections: heading on the left, content on the right */
+        section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 40px; padding: 56px 0; }
+        section + section { border-top: 1px solid var(--rule); }
+        h2 { font-size: 1.6rem; font-weight: 600; }
+        h3 { font-size: 1.22rem; font-weight: 600; line-height: 1.35; }
+        .note { margin: 4px 0 28px; max-width: 66ch; color: var(--muted); }
+        .pub p { margin: 6px 0 0; color: var(--muted); }
+        .pub i { font-family: var(--serif); font-size: 1.04em; }
+
+        /* List of notes */
+        .files li { border-top: 1px solid var(--rule); }
+        .files li:last-child { border-bottom: 1px solid var(--rule); }
+        .files a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; align-items: baseline; padding: 15px 0; text-decoration: none; }
+        .files .title { font: 500 1.14rem/1.35 var(--serif); }
+        .files a:hover .title { text-decoration: underline; text-decoration-thickness: 1px; }
+        .files .about { grid-column: 1; color: var(--muted); font-size: 0.94rem; }
+        .files .type { grid-column: 2; grid-row: 1; color: var(--muted); font-size: 0.94rem; white-space: nowrap; }
+
+        footer { background: var(--sky); padding: 36px 0; }
+        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+        footer p { margin: 0; }
+        footer a { color: var(--ink); }
+
+        @media (max-width: 760px) {
+            .intro { grid-template-columns: 1fr; gap: 28px; padding: 12px 0 40px; }
+            .intro img { width: min(100%, 260px); }
+            section { grid-template-columns: 1fr; padding: 40px 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#notes">Notes</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <!-- <li><a href="assets/updated_cv-10.pdf">CV</a></li> -->
+                </ul>
+            </nav>
+            <div class="intro">
+                <div class="intro-text">
+                    <h1>Benjamin Braiman</h1>
+                    <p>I am a second year PhD candidate in the department of mathematics at UC Berkeley. My interests lie at the intersection of probability and PDE. I am currently researching random dispersive PDE, and my advisor is Daniel Tataru.</p>
+                    <p>Before starting my graduate studies, I completed my Bachelor's degree in mathematics and computer science at the University of Wisconsin–Madison. I wrote my undergraduate thesis on log-concave sampling under the supervision of Sebastien Roch.</p>
+                </div>
+                <img src="assets/ben_braiman.jpg" alt="Benjamin Braiman" width="900" height="998">
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section id="publications">
+            <h2>Publications</h2>
+            <ul class="pub">
+                <li>
+                    <h3>The Hausdorff distance and metrics on toric singularity types</h3>
+                    <p>Joint work with A. Aitokhuehi, D. Cutler, R. Deaton, et al.</p>
+                    <p><i>Bulletin des Sciences Mathématiques</i>, Vol. 204, Sept. 2025. <a href="https://arxiv.org/abs/2411.11246">arXiv:2411.11246</a></p>
+                </li>
+                <!-- Copy the <li> above to add another paper. -->
+            </ul>
+        </section>
+
+        <section id="notes">
+            <h2>Notes</h2>
+            <div>
+                <p class="note">These are some personal notes on mathematical topics which are of current or previous interest. All of these notes should be treated as works in progress. As such there may be inaccuracies, so these should not be a substitute for more "official" sources.</p>
+                <ul class="files">
+                    <li><a href="assets/spde_and_dispersive_equations-32.pdf">
+                        <span class="title">Gibbs measures and almost sure global well-posedness of the nonlinear Schrödinger equation</span>
+                        <span class="type">PDF, 14 pages</span>
+                    </a></li>
+                    <li><a href="assets/Mixed_Area_Measure_Notes.pdf">
+                        <span class="title">Notes on mixed area measures</span>
+                        <span class="about">Assumes some familiarity with convex geometry</span>
+                        <span class="type">PDF, 4 pages</span>
+                    </a></li>
+                    <li><a href="assets/Some_Notes-9.pdf">
+                        <span class="title">Notes on convex geometry</span>
+                        <span class="about">With exercises!</span>
+                        <span class="type">PDF, 21 pages</span>
+                    </a></li>
+                    <li><a href="assets/Math758_Final_Slides-12.pdf">
+                        <span class="title">Ergodicity of Markov processes</span>
+                        <span class="about">Slides</span>
+                        <span class="type">PDF, 85 pages</span>
+                    </a></li>
+                    <li><a href="assets/Senior_Thesis_Notes-54.pdf">
+                        <span class="title">Convergence analysis of the Langevin SDE and applications to sampling</span>
+                        <span class="about">Undergraduate thesis</span>
+                        <span class="type">PDF, 42 pages</span>
+                    </a></li>
+                    <li><a href="assets/Untitled1(6).html">
+                        <span class="title">Mathematical blog posts?</span>
+                        <span class="type">Web page</span>
+                    </a></li>
+                    <li><a href="assets/modified.pdf">
+                        <span class="title">Assorted UC Berkeley preliminary exam style problems</span>
+                        <span class="about">With solutions</span>
+                        <span class="type">PDF, 61 pages</span>
+                    </a></li>
+                    <li><a href="assets/Braiman_Benjamin%20QE%20Syllabus.pdf">
+                        <span class="title">My qualifying exam syllabus</span>
+                        <span class="about">I passed!</span>
+                        <span class="type">PDF, 3 pages</span>
+                    </a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- <section id="other">
+            <h2>Other</h2>
+            <p>I am an avid reader of J.R.R. Tolkien, my favorite of his works is <a href="https://en.wikipedia.org/wiki/The_Children_of_H%C3%BArin">The Children of Hurin</a>. Here is one of my favorite passages: <a href="https://valarguild.org/tolkien/encyc/articles/h/HurinThalion/HurinMorgoth.htm">The Words of Hurin and Morgoth</a>.
+            One of my favorite characters: <a href="https://tolkiengateway.net/wiki/T%C3%BArin">Dagnir Glaurunga</a></p>
+        </section> -->
+    </main>
+
+    <footer id="contact">
+        <div class="wrap">
+            <p>Email: firstname_lastname at berkeley dot edu</p>
+            <p><a href="https://www.linkedin.com/in/benjamin-braiman/">LinkedIn</a></p>
+            <p><a href="https://math.stackexchange.com/users/1097326/bbbbbb">Math Stack Exchange profile</a></p>
+        </div>
+    </footer>
+</body>
+</html>
